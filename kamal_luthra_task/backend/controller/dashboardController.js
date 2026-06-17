@@ -87,8 +87,8 @@ exports.getDashboardSummary = async (req, res) => {
         totalSales: totalSalesResult[0]?.totalSales || 0,
         cashBalance: cashResult[0]?.balance || 0,
         bankBalance: bankResult[0]?.balance || 0,
-        stockIn: calculatedStockIn,      // ✨ Sent to frontend
-        stockOut: calculatedStockOut    // ✨ Sent to frontend
+        stockIn: calculatedStockIn,      
+        stockOut: calculatedStockOut    
       }
     });
 
@@ -101,7 +101,7 @@ exports.getDashboardSummary = async (req, res) => {
 };
 
 // ===============================
-// 📌 LOW STOCK PRODUCTS
+//  LOW STOCK PRODUCTS
 // ===============================
 exports.getLowStock = async (req, res) => {
   try {
@@ -124,7 +124,7 @@ exports.getLowStock = async (req, res) => {
 };
 
 // ===============================
-// 📌 SALES MONTHLY CHART
+// SALES MONTHLY CHART
 // ===============================
 exports.getSalesChart = async (req, res) => {
   try {

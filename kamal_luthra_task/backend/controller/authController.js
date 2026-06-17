@@ -18,7 +18,7 @@ exports.register = async (req, res) => {
       name,
       email,
       password: hashedPassword,
-      role: role || "sales" // FIXED: Default to sales
+      role: role || "sales" 
     });
 
     res.status(201).json({ success: true, message: "User created", user });
@@ -27,7 +27,6 @@ exports.register = async (req, res) => {
   }
 };
 
-// ADD THIS: Explicit controller for fetching users
 exports.getUsers = async (req, res) => {
   try {
     const users = await User.find().select("-password"); // Never send passwords!
@@ -82,7 +81,6 @@ exports.updateUser = async (req, res) => {
   }
 };
 
-// DELETE USER
 exports.deleteUser = async (req, res) => {
   try {
     const { id } = req.params;
