@@ -2,13 +2,13 @@ import React from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import Sidebar from "./components/Sidebar";
 import Login from "./pages/Login";
-import WelcomeHome from "./pages/WelcomeHome"; 
+import WelcomeHome from "./pages/WelcomeHome";
 import Dashboard from "./pages/Dashboard";
-import Inventory from "./pages/Products"; 
+import Inventory from "./pages/Products";
 import Sales from "./pages/Sales";
 import CashBook from "./pages/CashBook";
 import BankBook from "./pages/BankBook";
-import Users from "./pages/Users"; // Add this import
+import Users from "./pages/Users";
 
 function ProtectedRoute({ children, allowedRoles }) {
   const token = localStorage.getItem("token");
@@ -19,7 +19,7 @@ function ProtectedRoute({ children, allowedRoles }) {
   }
 
   if (allowedRoles && !allowedRoles.includes(userRole)) {
-    return <Navigate to="/" replace />; 
+    return <Navigate to="/login" replace />;
   }
 
   return children;
@@ -31,10 +31,15 @@ function DashboardLayout() {
       <Sidebar />
       <main className="flex-1 min-w-0 overflow-y-auto">
         <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route
+            path="/"
+            element={localStorage.getItem("token") ? <Dashboard /> : <Navigate to="/login" />}
+          />
           <Route path="/users" element={<Users />} />
-          {/* 👇 CRITICAL: Mapping the root path to mount the Welcome Home layout directly */}
+
           <Route path="/" element={<WelcomeHome />} />
-          
+
           {/* Analytical ledger view components */}
           <Route path="dashboard" element={
             <ProtectedRoute allowedRoles={["admin", "accountant", "sales"]}><Dashboard /></ProtectedRoute>
@@ -52,7 +57,6 @@ function DashboardLayout() {
             <ProtectedRoute allowedRoles={["admin", "accountant"]}><BankBook /></ProtectedRoute>
           } />
 
-          {/* Any unmapped layout route lands back at our home greeting lounge view safely */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

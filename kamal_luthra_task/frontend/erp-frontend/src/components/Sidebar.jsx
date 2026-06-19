@@ -9,8 +9,8 @@ export default function Sidebar() {
   const isActive = (path) => location.pathname === path;
 
   const handleSignOut = () => {
-    localStorage.clear(); // Wipes everything from browser storage (token, role, username)
-    window.location.href = "/login"; // Bounces user to login screen and cleanly unmounts the app layout
+    localStorage.clear(); 
+    window.location.href = "/login"; 
   };
 
   return (
