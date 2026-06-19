@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const User = require("../models/User"); // Ensure Model is imported
+const User = require("../models/User"); 
 const { register, login, getUsers,updateUser,deleteUser } = require("../controller/authController");
 const { protect, allowRoles } = require("../middleware/authMiddleware");
 

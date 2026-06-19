@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const { protect, allowRoles } = require("../middleware/authMiddleware"); // ✅ ADD THIS
+const { protect, allowRoles } = require("../middleware/authMiddleware"); 
 
 const {
   createSale,
