@@ -4,7 +4,6 @@ exports.createBankEntry = async (req, res) => {
   try {
     const { type, amount } = req.body;
     
-    // Get last entry to calculate new balance
     const lastEntry = await BankBook.findOne().sort({ createdAt: -1 });
     const lastBalance = lastEntry ? lastEntry.balance : 0;
     

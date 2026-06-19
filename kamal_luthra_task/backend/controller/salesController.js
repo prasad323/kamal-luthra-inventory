@@ -18,10 +18,8 @@ exports.createSale = async (req, res) => {
       return res.status(400).json({ message: "Insufficient stock" });
     }
 
-    // 1. Create Sale
     const sale = await Sale.create(req.body);
 
-    // 2. Reduce Stock
     product.stock  -= quantity;
     await product.save();
 
